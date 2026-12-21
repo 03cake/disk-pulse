@@ -33,6 +33,24 @@ Linux AppImage build:
 npm run dist:linux
 ```
 
+Portable Linux build:
+
+```bash
+npm run dist:linux-portable
+```
+
+Windows package build:
+
+```bash
+npm run dist:windows
+```
+
+macOS package build:
+
+```bash
+npm run dist:mac
+```
+
 Build output is written to the `dist` directory.
 
 ## Safety
