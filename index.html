@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Disk Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand"><div class="brand-mark">DP</div><div><strong>Disk Pulse</strong><span>Storage intelligence</span></div></div>
+      <nav>
+        <button class="nav-btn active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-btn" data-view="files"><span>▦</span> File browser</button>
+        <button class="nav-btn" data-view="largest"><span>↥</span> Largest files</button>
+      </nav>
+      <div class="system-card">
+        <span>System</span>
+        <strong id="systemName">Loading…</strong>
+        <small id="systemDetails"></small>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">STORAGE ANALYSIS</span>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <button id="chooseFolder" class="primary">Choose folder</button>
+      </header>
+
+      <section id="overviewView" class="view active">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">＋</div>
+          <div><strong>Select a folder to analyze</strong><span id="currentPath">No folder selected</span></div>
+          <button id="dropChoose" class="secondary">Browse</button>
+        </div>
+
+        <div class="stats-grid">
+          <article><span>Total size</span><strong id="totalSize">—</strong><small id="totalLabel">Waiting for scan</small></article>
+          <article><span>Files</span><strong id="fileCount">—</strong><small>indexed files</small></article>
+          <article><span>Folders</span><strong id="folderCount">—</strong><small>indexed directories</small></article>
+          <article><span>Memory</span><strong id="memorySize">—</strong><small>system RAM</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><span>USAGE</span><h2>Size by file type</h2></div></div>
+            <div class="chart-layout">
+              <div id="donut" class="donut"><div><strong id="donutSize">—</strong><span>total</span></div></div>
+              <div id="legend" class="legend"></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><span>TOP ITEMS</span><h2>Largest files</h2></div></div>
+            <div id="largestPreview" class="largest-preview"><div class="empty">Select a folder to begin</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="filesView" class="view">
+        <div class="toolbar">
+          <div id="breadcrumb" class="breadcrumb">Home</div>
+          <div class="toolbar-actions">
+            <button id="backButton" class="secondary" title="Go back">←</button>
+            <button id="trashButton" class="danger" disabled>Move to trash</button>
+            <input id="fileSearch" type="search" placeholder="Filter this folder…" />
+          </div>
+        </div>
+        <div class="file-table">
+          <div class="table-head"><span>Name</span><span>Type</span><span>Size</span><span>Modified</span></div>
+          <div id="fileRows" class="table-body"><div class="empty">Choose a folder first</div></div>
+        </div>
+      </section>
+
+      <section id="largestView" class="view">
+        <div class="toolbar">
+          <div><strong>Largest files</strong><span id="largestCount" class="muted">0 files</span></div>
+          <input id="largestSearch" type="search" placeholder="Search file names…" />
+        </div>
+        <div class="file-table">
+          <div class="table-head large"><span>Name</span><span>Location</span><span>Size</span></div>
+          <div id="largestRows" class="table-body"><div class="empty">Choose a folder first</div></div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
